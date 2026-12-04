@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "fr-webapp",
+      "runtimeExecutable": "webapp/.venv/bin/uvicorn",
+      "runtimeArgs": ["app:app", "--app-dir", "webapp", "--port", "8000"],
+      "port": 8000
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "_doc": "scripts/build_cpt.py-ийн оролт. Excel үсэг = Excel багана; FR багана = Excel индекс-1 + layout.col_offset. Бүлгийн нөхцөл дахь {GOV} мэт нэрийг condition_vars-аас орлуулна.",
+  "report": "tmb5",
+  "excel": {
+    "file": "input/*.xlsx",
+    "sheet": "З-ТМБ-5 тусгай зөвшөөрөл",
+    "last_col": "AP"
+  },
+  "layout": {
+    "col_offset": 3,
+    "title_cells": [
+      {"excel": "A5", "row": 2},
+      {"excel": "A6", "row": 3}
+    ],
+    "header": {"excel_from": 12, "excel_to": 16, "row": 5},
+    "merges": "xlsx",
+    "data_row": 10
+  },
+  "dataset": {
+    "name": "ds1",
+    "connection": "TVET_REAL",
+    "sql_file": "output/tmb5/dataset_paste.sql"
+  },
+  "columns": {
+    "B": "BROAD_FIELD_NAME", "C": "INDEX_CODE", "D": "INDEX_NAME", "E": "QUAL_LEVEL",
+    "G": "PREV_ALL", "H": "PREV_TECH", "I": "PREV_TECH_15", "J": "PREV_TECH_3", "K": "PREV_PROF", "L": "PREV_PROF_1", "M": "PREV_PROF_3",
+    "N": "NEW_ALL", "O": "NEW_TECH", "P": "NEW_TECH_15", "Q": "NEW_TECH_3", "R": "NEW_PROF", "S": "NEW_PROF_1", "T": "NEW_PROF_3",
+    "U": "REM_ALL", "V": "REM_TECH", "W": "REM_TECH_15", "X": "REM_TECH_3", "Y": "REM_PROF", "Z": "REM_PROF_1", "AA": "REM_PROF_3",
+    "AB": "TOT_ALL", "AC": "TOT_TECH", "AD": "TOT_TECH_15", "AE": "TOT_TECH_3", "AF": "TOT_PROF", "AG": "TOT_PROF_1", "AH": "TOT_PROF_3",
+    "AI": "SHIFT_DAY", "AJ": "SHIFT_NIGHT", "AK": "SHIFT_HOSMOG", "AL": "SHIFT_EMPLOYMENT", "AM": "EXPIRED_DATE",
+    "AN": "ACCR_ALL", "AO": "ACCR_INTL", "AP": "ACCR_DOM"
+  },
+  "text_columns": ["B", "D"],
+  "numeric_columns": [
+    "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T",
+    "U", "V", "W", "X", "Y", "Z", "AA", "AB", "AC", "AD", "AE", "AF", "AG", "AH",
+    "AI", "AJ", "AK", "AL", "AN", "AO", "AP"
+  ],
+  "detail": {
+    "group_col": "A",
+    "group_field": "LEGAL_NAME",
+    "parents": {"B": "A", "C": "B", "D": "C"},
+    "default_parent": "C"
+  },
+  "condition_vars": {
+    "GOV": "(GOVERNMENT_PROPERTY_FULL = 1 || GOVERNMENT_INCLUDED = 1 || GOVERNMENT_PROPERTY_COOPERATED = 1 || PROVINCE_PROPERTY_FULL = 1 || PROVINCE_INCLUDED = 1 || PROVINCE_PROPERTY_COOPERATED = 1)",
+    "PRV": "(MN_PERSONAL_PRORPERTY = 1 || FOREIGN_COOPERATED_PERSONAL = 1 || FOREIGN_PERSONAL_PROPERTY = 1)"
+  },
+  "groups": [
+    {"name": "Төрийн өмчийн МБС", "condition": "IS_VOCATIONAL = 1 && {GOV}", "kind": "GOV"},
+    {"name": "Хувийн өмчийн МБС", "condition": "IS_VOCATIONAL = 1 && {PRV}", "kind": "PRV"},
+    {"name": "Төрийн өмчийн ПК", "condition": "IS_PK = 1 && {GOV}", "kind": "GOV"},
+    {"name": "Хувийн өмчийн ПК", "condition": "IS_PK = 1 && {PRV}", "kind": "PRV"},
+    {"name": "Төрийн өмчийн бусад хэв шинж бүхий сургалтын байгууллага", "condition": "(IS_PROFESIONAL_ORG = 1 || IS_OTHER_ORG = 1) && {GOV}", "kind": "GOV"}
+  ],
+  "totals": {
+    "label": "Бүгд мөр1=(2+...)",
+    "by_kind": [
+      {"name": "Төрийн", "kind": "GOV"},
+      {"name": "Хувийн", "kind": "PRV"}
+    ]
+  },
+  "styles": {
+    "font": "Arial", "size": 9, "title_size": 12,
+    "colors": {"all": -3380, "group": -2233353, "org": -203562}
+  },
+  "sizes": {
+    "offset_col_px": 5,
+    "col_width_default": 4.67,
+    "col_widths": {
+      "A": 19.85, "B": 34.17, "C": 13.5, "D": 31.5, "E": 14.35, "F": 7.5, "G": 6, "K": 5.5, "L": 6, "M": 5.85, "N": 5.85,
+      "Q": 6, "R": 7, "S": 6.67, "AB": 6.5, "AC": 6.5, "AD": 6.5, "AE": 6.5, "AF": 6.5, "AG": 6.5, "AH": 6.5,
+      "AM": 20.17, "AN": 7.67, "AO": 7.67, "AP": 7.67
+    },
+    "head_row_heights_pt": [14.6, 14.6, 20.25, 20.25, 8, 38.6, 26.6, 14.6, 44.25, 14.6],
+    "row_height_pt": 14.6
+  }
+}

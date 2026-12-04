@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FineReport webapp (dev)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app:app", "--app-dir", "webapp", "--port", "8000", "--reload", "--reload-dir", "webapp"],
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}/..",
+      "justMyCode": true
+    }
+  ]
+}

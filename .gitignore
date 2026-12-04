@@ -1,0 +1,13 @@
+# Ажлын өгөгдөл repo-д орохгүй
+input/*
+output/*
+schema/*.csv
+!**/.gitkeep
+.venv/
+__pycache__/
+webapp/data/
+
+# Хувийн мэдээлэлтэй sample (RowData) — зөвхөн webapp/samples-ийн цэвэрлэсэн хувилбар орно
+samples/*.cpt
+.DS_Store
+.env
